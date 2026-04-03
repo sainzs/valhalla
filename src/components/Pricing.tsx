@@ -68,11 +68,11 @@ export default function Pricing() {
   const { setRef, isVisible } = createInView()
 
   return (
-    <section ref={setRef} id="pricing" class="py-40 px-6 bg-[var(--surface)] relative">
+    <section ref={setRef} id="pricing" class="py-16 md:py-24 lg:py-40 px-6 bg-[var(--surface)] relative">
       <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[var(--gold)]/20 to-transparent" />
 
       <div class="max-w-7xl mx-auto relative z-10">
-        <div class="text-center mb-24">
+        <div class="text-center mb-10 md:mb-16 lg:mb-24">
           <Motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isVisible() ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -85,7 +85,7 @@ export default function Pricing() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isVisible() ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.8, delay: 0.1, easing: [0.16, 1, 0.3, 1] }}
-            class="text-5xl md:text-7xl font-black uppercase mb-8 tracking-tighter"
+            class="text-4xl md:text-5xl lg:text-7xl font-black uppercase mb-4 md:mb-8 tracking-tighter"
           >
             <TextReveal class="text-white">No BS.</TextReveal>
           </Motion.h2>
@@ -101,16 +101,16 @@ export default function Pricing() {
 
         <div class="grid lg:grid-cols-[0.92fr_1.22fr_0.92fr] gap-6 lg:gap-8 items-stretch max-w-6xl mx-auto">
           {PLANS.map((plan, i) => {
-            // Reorder visually: Day Pass (1) -> Membership (0) -> Merch (2)
-            const visualOrder = plan.featured ? 1 : (i === 1 ? 0 : 2)
+            // Desktop: Day Pass | Membership | Merch (center spotlight)
+            // Mobile: Membership first (most important)
+            const desktopOrder = plan.featured ? 1 : (i === 1 ? 0 : 2)
             
             return (
               <Motion.div
                 initial={{ opacity: 0, y: 40 }}
                 animate={isVisible() ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-                transition={{ duration: 0.8, delay: 0.2 + (0.1 * visualOrder), easing: [0.16, 1, 0.3, 1] }}
-                class={plan.featured ? "lg:z-10" : "lg:z-0 lg:py-8 lg:opacity-90"}
-                style={{ "order": visualOrder }}
+                transition={{ duration: 0.8, delay: 0.2 + (0.1 * desktopOrder), easing: [0.16, 1, 0.3, 1] }}
+                class={`${plan.featured ? "lg:z-10 -order-1 lg:order-[1]" : `lg:z-0 lg:py-8 lg:opacity-90 order-${i + 1} lg:order-[${desktopOrder}]`}`}
               >
                 <TiltCard maxTilt={plan.featured ? 3 : 6}>
                   <PlanCard plan={plan} />

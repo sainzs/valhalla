@@ -62,7 +62,7 @@ export default function Owners() {
   const { setRef, isVisible } = createInView()
 
   return (
-    <section ref={setRef} id="owners" class="py-40 px-6 bg-[var(--surface)] relative overflow-hidden">
+    <section ref={setRef} id="owners" class="py-16 md:py-24 lg:py-40 px-6 bg-[var(--surface)] relative overflow-hidden">
       {/* Decorative background */}
       <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:5rem_5rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
@@ -76,7 +76,7 @@ export default function Owners() {
 
       <div class="max-w-7xl mx-auto relative z-10">
         {/* Header */}
-        <div class="text-center mb-24">
+        <div class="text-center mb-10 md:mb-16 lg:mb-24">
           <Motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={isVisible() ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -89,7 +89,7 @@ export default function Owners() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={isVisible() ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.8, delay: 0.1, easing: [0.16, 1, 0.3, 1] }}
-            class="text-5xl md:text-7xl font-black uppercase mb-8 tracking-tighter"
+            class="text-4xl md:text-5xl lg:text-7xl font-black uppercase mb-4 md:mb-8 tracking-tighter"
           >
             <TextReveal class="text-transparent bg-clip-text bg-gradient-to-br from-white to-neutral-500">Meet Your</TextReveal>{" "}
             <TextReveal delay={0.1} class="text-[var(--gold)]">Coaches</TextReveal>
@@ -98,14 +98,14 @@ export default function Owners() {
             initial={{ opacity: 0, y: 20 }}
             animate={isVisible() ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            class="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed font-medium"
+            class="text-neutral-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed font-medium"
           >
             There's a place for everyone in Valhalla, as long as you're willing to put in the work and do your best.
           </Motion.p>
         </div>
 
         {/* Owner Cards */}
-        <div class="grid lg:grid-cols-2 gap-10">
+        <div class="grid lg:grid-cols-2 gap-6 md:gap-10">
           {OWNERS.map((owner, i) => (
             <Motion.div
               initial={{ opacity: 0, y: 40 }}
@@ -127,7 +127,7 @@ function OwnerCard({ owner, index }: { owner: OwnerData; index: number }) {
       <div class="relative overflow-hidden border border-neutral-800/50 bg-[var(--surface-2)] group/card hover:border-neutral-700 transition-all duration-500">
         <div class="grid lg:grid-cols-[0.95fr_1.05fr]">
           {/* Visual panel */}
-          <figure class="relative min-h-[280px] lg:min-h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-neutral-800/50">
+          <figure class="relative min-h-[200px] md:min-h-[280px] lg:min-h-full overflow-hidden border-b lg:border-b-0 lg:border-r border-neutral-800/50">
             <img
               src={owner.image}
               alt={`${owner.name} at Valhalla Strength Gym`}
@@ -156,7 +156,7 @@ function OwnerCard({ owner, index }: { owner: OwnerData; index: number }) {
           </figure>
 
           {/* Content */}
-          <div class="relative p-10 md:p-12">
+          <div class="relative p-6 md:p-10 lg:p-12">
             <div
               class="absolute top-0 right-0 w-28 h-28 pointer-events-none"
               style={{
@@ -201,11 +201,11 @@ function OwnerCard({ owner, index }: { owner: OwnerData; index: number }) {
               </p>
             </div>
 
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-2 gap-2 md:gap-4">
               {owner.highlights.map(h => (
-                <div class="flex items-center gap-3 p-4 bg-neutral-900/60 border border-neutral-800/40 hover:border-[var(--gold)]/20 hover:bg-neutral-900 transition-all duration-300 group/item">
-                  <span class="text-xl shrink-0">{h.icon}</span>
-                  <span class="text-xs font-bold tracking-wide text-neutral-300 uppercase leading-tight">{h.text}</span>
+                <div class="flex items-center gap-2 md:gap-3 p-2.5 md:p-4 bg-neutral-900/60 border border-neutral-800/40 hover:border-[var(--gold)]/20 hover:bg-neutral-900 transition-all duration-300 group/item">
+                  <span class="text-lg md:text-xl shrink-0">{h.icon}</span>
+                  <span class="text-[10px] md:text-xs font-bold tracking-wide text-neutral-300 uppercase leading-tight">{h.text}</span>
                 </div>
               ))}
             </div>

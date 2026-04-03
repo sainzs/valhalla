@@ -2,6 +2,7 @@ import { createSignal, onMount, onCleanup, createEffect } from "solid-js"
 
 interface CounterProps {
   target: number
+  from?: number
   suffix?: string
   prefix?: string
   duration?: number
@@ -33,15 +34,17 @@ export default function Counter(props: CounterProps) {
 
     const duration = props.duration ?? 2000
     const target = props.target
+    const from = props.from ?? 0
     const start = performance.now()
     let raf = 0
+    setValue(from)
 
     const animate = (now: number) => {
       const elapsed = now - start
       const progress = Math.min(elapsed / duration, 1)
       // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3)
-      setValue(Math.round(eased * target))
+      setValue(Math.round(from + eased * (target - from)))
       if (progress < 1) {
         raf = requestAnimationFrame(animate)
       }

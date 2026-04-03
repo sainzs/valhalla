@@ -11,7 +11,10 @@ export function createInView(threshold = 0.05, rootMargin = "100px") {
   onMount(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) setIsVisible(true)
+        if (entry.isIntersecting) {
+          setIsVisible(true)
+          observer.disconnect()   // fire once, then stop
+        }
       },
       { threshold, rootMargin }
     )

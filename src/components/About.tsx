@@ -10,13 +10,13 @@ export default function About() {
 
   const stats = [
     { value: "24/7", counterTarget: 24, counterSuffix: "/7", label: "Member Access", icon: <LockKeyhole class="w-6 h-6 text-[var(--gold)]" /> },
-    { value: "$70", counterTarget: 70, counterPrefix: "$", label: "Per Month", icon: <CalendarCheck class="w-6 h-6 text-[var(--gold)]" /> },
+    { value: "$70", counterTarget: 70, counterFrom: 200, counterPrefix: "$", label: "Per Month", icon: <CalendarCheck class="w-6 h-6 text-[var(--gold)]" /> },
     { value: "0", counterTarget: 0, label: "BS Fees", icon: <ShieldCheck class="w-6 h-6 text-[var(--gold)]" /> },
     { value: "100%", counterTarget: 100, counterSuffix: "%", label: "Private", icon: <Dumbbell class="w-6 h-6 text-[var(--gold)]" /> },
   ]
 
   return (
-    <section ref={setRef} id="about" class="py-40 px-6 bg-[var(--surface)] relative overflow-hidden">
+    <section ref={setRef} id="about" class="py-16 md:py-24 lg:py-40 px-6 bg-[var(--surface)] relative overflow-hidden">
       {/* Decorative background grid */}
       <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none" />
 
@@ -29,7 +29,7 @@ export default function About() {
       />
 
       <div class="max-w-7xl mx-auto relative z-10">
-        <div class="grid lg:grid-cols-[1.2fr_1fr] gap-20 items-center">
+        <div class="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-20 items-center">
           {/* Text Content */}
           <div class="relative">
             <Motion.div
@@ -37,10 +37,10 @@ export default function About() {
               animate={isVisible() ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ duration: 0.8, easing: [0.16, 1, 0.3, 1] }}
             >
-              <p class="text-[10px] font-bold tracking-[0.4em] uppercase mb-6 text-[var(--gold)] flex items-center gap-4">
+              <p class="text-[10px] font-bold tracking-[0.3em] md:tracking-[0.4em] uppercase mb-4 md:mb-6 text-[var(--gold)] flex items-center gap-4">
                 <span class="w-8 h-px bg-[var(--gold)]" /> Who We Are
               </p>
-              <h2 class="text-5xl md:text-7xl font-black uppercase leading-[0.9] mb-10 tracking-tighter">
+              <h2 class="text-4xl md:text-5xl lg:text-7xl font-black uppercase leading-[0.9] mb-6 md:mb-10 tracking-tighter">
                 <TextReveal class="text-transparent bg-clip-text bg-gradient-to-br from-white to-neutral-500">
                   Train Like
                 </TextReveal>
@@ -55,7 +55,7 @@ export default function About() {
               initial={{ opacity: 0, y: 20 }}
               animate={isVisible() ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.8, delay: 0.3, easing: [0.16, 1, 0.3, 1] }}
-              class="space-y-6 text-neutral-400 leading-relaxed text-lg max-w-2xl font-medium"
+              class="space-y-4 md:space-y-6 text-neutral-400 leading-relaxed text-base md:text-lg max-w-2xl font-medium"
             >
               <p>
                 At Valhalla we believe the gym atmosphere can make or break a fitness journey.
@@ -108,6 +108,7 @@ export default function About() {
                     {s.counterTarget !== undefined && s.counterTarget > 0 ? (
                       <Counter
                         target={s.counterTarget}
+                        from={s.counterFrom}
                         prefix={s.counterPrefix}
                         suffix={s.counterSuffix}
                       />

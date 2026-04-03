@@ -31,12 +31,12 @@ export default function KidsArea() {
   const { setRef, isVisible } = createInView()
 
   return (
-    <section ref={setRef} id="kids" class="py-40 px-6 bg-black relative overflow-hidden">
+    <section ref={setRef} id="kids" class="py-16 md:py-24 lg:py-40 px-6 bg-black relative overflow-hidden">
       {/* Decorative radial */}
       <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,168,76,0.03)_0%,transparent_50%)] pointer-events-none" />
 
       <div class="max-w-7xl mx-auto relative z-10">
-        <div class="grid lg:grid-cols-[1.05fr_1fr] gap-20 items-center">
+        <div class="grid lg:grid-cols-[1.05fr_1fr] gap-10 lg:gap-20 items-center">
           {/* Left: Content */}
           <div>
             <Motion.p
@@ -48,7 +48,7 @@ export default function KidsArea() {
               <span class="w-8 h-px bg-[var(--gold)]" /> Family Friendly
             </Motion.p>
 
-            <h2 class="text-5xl md:text-7xl font-black uppercase leading-[0.9] mb-6 tracking-tighter">
+            <h2 class="text-4xl md:text-5xl lg:text-7xl font-black uppercase leading-[0.9] mb-4 md:mb-6 tracking-tighter">
               <TextReveal class="text-transparent bg-clip-text bg-gradient-to-br from-white to-neutral-500">
                 Little Vikings
               </TextReveal>
@@ -64,10 +64,10 @@ export default function KidsArea() {
               transition={{ duration: 0.8, delay: 0.3, easing: [0.16, 1, 0.3, 1] }}
               class="space-y-5 mb-12"
             >
-              <p class="text-neutral-400 leading-relaxed text-lg font-medium">
+              <p class="text-neutral-400 leading-relaxed text-base md:text-lg font-medium">
                 At Valhalla, we believe fitness is a family affair. That's why we've created a safe and fun space for your little ones to hang out while you crush your workouts.
               </p>
-              <p class="text-neutral-400 leading-relaxed text-lg font-medium">
+              <p class="text-neutral-400 leading-relaxed text-base md:text-lg font-medium">
                 No daycare here — just a chill zone where kids can play with toys or relax to their favorite show.
               </p>
             </Motion.div>
@@ -77,7 +77,7 @@ export default function KidsArea() {
               initial={{ opacity: 0, x: -20 }}
               animate={isVisible() ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
               transition={{ duration: 0.8, delay: 0.4, easing: [0.16, 1, 0.3, 1] }}
-              class="p-6 border-l-2 border-[var(--gold)] bg-gradient-to-r from-[var(--gold)]/10 to-transparent mb-12"
+              class="p-4 md:p-6 border-l-2 border-[var(--gold)] bg-gradient-to-r from-[var(--gold)]/10 to-transparent mb-8 md:mb-12"
             >
               <p class="text-neutral-300 leading-relaxed font-medium text-sm">
                 We believe kids learn by example, and there's no better example than a hardworking parent. By bringing your mini-me to the gym, you're showing them the value of <strong class="text-white">fitness, community, and perseverance</strong>. Plus, it's a great way to bond and create lifelong healthy habits.
